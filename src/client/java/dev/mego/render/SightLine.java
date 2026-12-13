@@ -1,4 +1,4 @@
-package dev.persona.render;
+package dev.mego.render;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.tags.BlockTags;

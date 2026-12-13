@@ -1,7 +1,7 @@
-import dev.persona.animation.Motion;
-import dev.persona.render.Card;
-import dev.persona.render.Placement;
-import dev.persona.tracker.HealthHistory;
+import dev.mego.animation.Motion;
+import dev.mego.render.Card;
+import dev.mego.render.Placement;
+import dev.mego.tracker.HealthHistory;
 import java.util.*;
 
 public final class Checks {

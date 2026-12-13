@@ -1,4 +1,4 @@
-package dev.persona.test;
+package dev.mego.test;
 
 import net.fabricmc.api.ClientModInitializer;
 import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
@@ -30,6 +30,10 @@ public final class Scenario implements ClientModInitializer {
                     WorldPresets::${dimensions}, ${screen});
         }
         if (!started || mc.player == null || mc.level == null || !mc.hasSingleplayerServer()) return;
+        if (Boolean.getBoolean("persona.iconScene")) {
+            iconScene(mc, ++tick);
+            return;
+        }
         var connection = mc.player.connection;
         switch (++tick) {
             case 20 -> {
@@ -70,5 +74,52 @@ public final class Scenario implements ClientModInitializer {
             }
             case 380 -> mc.stop();
         }
+    }
+
+    private void iconScene(Minecraft mc, int frame) {
+        var c = mc.player.connection;
+        switch (frame) {
+            case 18 -> {
+                c.sendCommand("gamerule minecraft:send_command_feedback false");
+                c.sendCommand("time set noon");
+                c.sendCommand("fill -12 69 -10 12 69 20 grass_block");
+                c.sendCommand("gamemode spectator");
+                c.sendCommand("tp @s 0.5 70 0.85 6 -5");
+            }
+            case 36 -> {
+                c.sendCommand("fill -9 70 8 9 79 8 black_concrete");
+                c.sendCommand("fill -9 70 6 -3 76 7 dark_oak_leaves[persistent=true]");
+                c.sendCommand("fill 3 70 6 9 76 7 dark_oak_leaves[persistent=true]");
+                c.sendCommand("fill 2 70 6 2 76 6 dark_oak_log");
+                c.sendCommand("fill -2 70 6 -2 76 6 dark_oak_log");
+                c.sendCommand("fill -1 70 7 1 76 7 spruce_leaves[persistent=true]");
+                c.sendCommand("setblock 2 70 4 red_mushroom");
+                c.sendCommand("setblock -1 70 4 red_mushroom");
+                c.sendCommand("summon creeper 0.5 70 3.5 {NoAI:1b,Silent:1b,Tags:[model],Rotation:[167f,0f]}");
+            }
+            case 49 -> c.sendCommand("attribute @e[tag=model,limit=1] minecraft:max_health base set 1000");
+            case 56 -> c.sendCommand("data merge entity @e[tag=model,limit=1] {Health:1000f}");
+            case 124 -> c.sendCommand("tp @s 0.5 70 1.25 -6 -5");
+            case 157 -> c.sendCommand("tp @s 0.5 70 1.35 9 -5");
+            case 192 -> {
+                c.sendCommand("tp @s 0.5 70 1.3 -9 -5");
+                c.sendCommand("fill -5 70 6 5 77 7 black_concrete");
+                for (int i=-3; i<=3; i++) {
+                    c.sendCommand("fill "+i+" "+(71+i)+" 6 "+i+" "+(72+i)+" 6 red_concrete");
+                    c.sendCommand("setblock "+i+" "+(74+i)+" 6 red_concrete");
+                }
+            }
+            case 227 -> c.sendCommand("tp @s 0.5 70 1.2 12 -5");
+            case 262 -> c.sendCommand("tp @s 0.5 70 0.85 -12 -5");
+            case 297 -> c.sendCommand("tp @s 0.5 70 1.25 6 -5");
+            case 332 -> c.sendCommand("tp @s 0.5 70 1.45 -6 -5");
+            case 375 -> mc.stop();
+        }
+        if (frame < 100 || frame > 355) return;
+        int age = (frame-100)%35;
+        if (age == 0) c.sendCommand("damage @e[tag=model,limit=1] 99");
+        if (age >= 10 && age <= 18)
+            Screenshot.grab(mc.gameDirectory, "close-"+frame+".png",
+                    ${target},1,msg -> System.out.println(msg.getString()));
     }
 }

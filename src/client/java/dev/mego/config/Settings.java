@@ -1,4 +1,4 @@
-package dev.persona.config;
+package dev.mego.config;
 
 import com.google.gson.GsonBuilder;
 import net.fabricmc.loader.api.FabricLoader;

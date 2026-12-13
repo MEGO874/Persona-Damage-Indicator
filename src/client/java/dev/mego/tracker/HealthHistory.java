@@ -1,4 +1,4 @@
-package dev.persona.tracker;
+package dev.mego.tracker;
 
 import java.util.HashMap;
 import java.util.UUID;

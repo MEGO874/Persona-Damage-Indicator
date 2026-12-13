@@ -1,4 +1,4 @@
-package dev.persona.render;
+package dev.mego.render;
 
 /** Screen-space fallback for targets that line up along the camera axis. */
 public final class Placement {

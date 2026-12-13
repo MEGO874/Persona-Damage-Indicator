@@ -16,3 +16,7 @@ Test in separate project run directories only. No access to user saves or launch
 
 First-person self indicators are suppressed at sampling and drawing, including camera switches. HP baselines still update. showSelf controls third-person self indicators.
 The localhost dedicated vanilla 1.21.11 trial used two connections. See MULTIPLAYER.md. The fixture runs only when explicitly selected and is excluded from release artifacts.
+
+## 1.0.2
+
+Changed the Java namespace to dev.mego and added author Mego and the Russian short description. The icon is an unedited Minecraft 1.21.11 screenshot from the isolated iconScene run (frame 322). A 64px preview was checked. Release builds start clean to prevent old package entries persisting across namespace migrations. The packaging check compares the icon SHA-256 and metadata and rejects test classes.

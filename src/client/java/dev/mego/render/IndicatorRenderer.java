@@ -1,9 +1,9 @@
-package dev.persona.render;
+package dev.mego.render;
 
-import dev.persona.animation.Flight;
-import dev.persona.animation.Motion;
-import dev.persona.config.Settings;
-import dev.persona.tracker.CombatTracker;
+import dev.mego.animation.Flight;
+import dev.mego.animation.Motion;
+import dev.mego.config.Settings;
+import dev.mego.tracker.CombatTracker;
 import net.minecraft.client.Minecraft;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.phys.Vec3;

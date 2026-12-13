@@ -1,4 +1,4 @@
-package dev.persona.animation;
+package dev.mego.animation;
 
 public final class Motion {
     public static final int LIFE = 26;

@@ -1,7 +1,7 @@
-package dev.persona.render;
+package dev.mego.render;
 
 import java.util.SplittableRandom;
-import dev.persona.animation.Motion;
+import dev.mego.animation.Motion;
 
 /** All sprite measurements use the same local space, with 100 units per digit height. */
 public final class Card {

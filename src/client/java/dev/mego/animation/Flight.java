@@ -1,6 +1,6 @@
-package dev.persona.animation;
+package dev.mego.animation;
 
-import dev.persona.render.Card;
+import dev.mego.render.Card;
 import java.util.SplittableRandom;
 import java.util.UUID;
 import net.minecraft.world.entity.LivingEntity;

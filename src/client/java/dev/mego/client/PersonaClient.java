@@ -1,9 +1,9 @@
-package dev.persona.client;
+package dev.mego.client;
 
-import dev.persona.config.Settings;
-import dev.persona.render.HudCanvas;
-import dev.persona.render.IndicatorRenderer;
-import dev.persona.tracker.CombatTracker;
+import dev.mego.config.Settings;
+import dev.mego.render.HudCanvas;
+import dev.mego.render.IndicatorRenderer;
+import dev.mego.tracker.CombatTracker;
 import net.fabricmc.api.ClientModInitializer;
 import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
 import net.minecraft.resources.Identifier;

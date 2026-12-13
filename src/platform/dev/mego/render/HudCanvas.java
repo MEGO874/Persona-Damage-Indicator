@@ -1,4 +1,4 @@
-package dev.persona.render;
+package dev.mego.render;
 
 import net.minecraft.client.Camera;
 import net.minecraft.client.Minecraft;
@@ -12,7 +12,7 @@ public final class HudCanvas implements Card.Canvas {
     private int tint;
 
     public static void register(Identifier id, IndicatorRenderer renderer,
-                                dev.persona.tracker.CombatTracker tracker, dev.persona.config.Settings settings) {
+                                dev.mego.tracker.CombatTracker tracker, dev.mego.config.Settings settings) {
         net.fabricmc.fabric.api.client.rendering.v1.hud.HudElementRegistry.attachElementBefore(
                 net.fabricmc.fabric.api.client.rendering.v1.hud.VanillaHudElements.CROSSHAIR, id,
                 ${callback} -> renderer.render(new HudCanvas(graphics), Minecraft.getInstance(), tracker,

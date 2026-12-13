@@ -1,13 +1,14 @@
 def apis = ['1.21.11':'0.141.7', '26.1':'0.145.1', '26.2':'0.161.1', '26.3':'0.169.0', '26.4':'0.169.3']
 if (!apis.containsKey(mc)) throw new GradleException("Choose -Pmc from ${apis.keySet()}")
-def smoke = project.hasProperty('smoke')
+def iconScene = project.hasProperty('iconScene')
+def smoke = project.hasProperty('smoke') || iconScene
 def multiplayer = project.hasProperty('multiplayerTest')
 def legacy = mc == '1.21.11'
 if (multiplayer && (!legacy || smoke)) throw new GradleException('Use -Pmc=1.21.11 -PmultiplayerTest alone')
 def javaVersion = legacy ? 21 : 25
 if (smoke && !legacy && mc != '26.4') throw new GradleException('Use 1.21.11 or 26.4 for the smoke client')
-group = 'dev.persona'
-version = "1.0.1+mc${mc}"
+group = 'dev.mego'
+version = "1.0.2+mc${mc}"
 layout.buildDirectory = file("build/${mc}")
 
 loom {
@@ -21,7 +22,11 @@ loom {
     runs {
         client {
             runDir smoke ? "run-smoke-${mc}" : "run-${mc}"
-            if (smoke) programArgs '--width', '1280', '--height', '720'
+            if (iconScene) {
+                runDir 'run-icon'
+                programArgs '--width', '512', '--height', '512'
+                vmArgs '-Xmx1500M', '-XX:ActiveProcessorCount=4', '-Dpersona.iconScene=true'
+            } else if (smoke) programArgs '--width', '1280', '--height', '720'
             if (multiplayer) {
                 runDir "run-multiplayer-${mc}"
                 programArgs '--width', '1280', '--height', '720', '--username', 'InkObserver',
@@ -45,12 +50,13 @@ java {
 }
 tasks.withType(JavaCompile).configureEach { options.encoding = 'UTF-8' }
 processResources {
+    filteringCharset = 'UTF-8'
     def vars = [version:version, mc:mc, javaVersion:javaVersion, api:apis[mc], smoke:smoke, multiplayer:multiplayer]
     inputs.properties(vars)
     filesMatching('fabric.mod.json') {
         expand(vars)
-        if (smoke) filter { it.replace('PersonaClient"]', 'PersonaClient", "dev.persona.test.Scenario"]') }
-        if (multiplayer) filter { it.replace('PersonaClient"]', 'PersonaClient", "dev.persona.test.MultiplayerProbe"]') }
+        if (smoke) filter { it.replace('PersonaClient"]', 'PersonaClient", "dev.mego.test.Scenario"]') }
+        if (multiplayer) filter { it.replace('PersonaClient"]', 'PersonaClient", "dev.mego.test.MultiplayerProbe"]') }
     }
 }
 def platform = tasks.register('platformSources', Sync) {

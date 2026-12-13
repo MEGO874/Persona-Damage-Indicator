@@ -1,8 +1,8 @@
-package dev.persona.tracker;
+package dev.mego.tracker;
 
-import dev.persona.animation.Flight;
-import dev.persona.animation.Motion;
-import dev.persona.config.Settings;
+import dev.mego.animation.Flight;
+import dev.mego.animation.Motion;
+import dev.mego.config.Settings;
 import java.util.ArrayDeque;
 import java.util.SplittableRandom;
 import net.minecraft.client.Minecraft;

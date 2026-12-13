@@ -2,10 +2,17 @@
   "schemaVersion": 1,
   "id": "persona_damage_indicator",
   "name": "Persona Damage Indicator",
-  "description": "Animated cut-paper damage and healing numbers anchored to living entities.",
+  "description": "Показывает урон и лечение над мобами и игроками в стиле Persona. Установка нужна только на клиенте.",
+  "authors": ["Mego"],
+  "icon": "assets/persona_damage_indicator/icon.png",
+  "contact": {
+    "homepage": "https://github.com/MEGO874/Persona-Damage-Indicator",
+    "issues": "https://github.com/MEGO874/Persona-Damage-Indicator/issues",
+    "sources": "https://github.com/MEGO874/Persona-Damage-Indicator"
+  },
   "version": "${version}",
   "environment": "client",
-  "entrypoints": { "client": ["dev.persona.client.PersonaClient"] },
+  "entrypoints": { "client": ["dev.mego.client.PersonaClient"] },
   "depends": {
     "fabricloader": ">=0.20.1",
     "fabric-api": ">=${api}",

@@ -29,13 +29,16 @@ public final class CombatTracker {
             history.clear();
         }
         if (world == null || local == null || mc.isPaused()) return;
-        active.removeIf(f -> ++f.age >= Motion.LIFE);
+        boolean firstPerson = mc.options.getCameraType().isFirstPerson();
+        active.removeIf(f -> (f.self && firstPerson) || ++f.age >= Motion.LIFE);
         for (var entity : world.entitiesForRendering()) {
             if (!(entity instanceof LivingEntity target) || target.isRemoved() || target.isSpectator()) continue;
             boolean self = target == local;
             if (!(self ? settings.showSelf() : target instanceof Player ? settings.showPlayers() : settings.showMobs())) continue;
             if (!self && (target.distanceToSqr(local) > settings.range()*settings.range() || target.isInvisibleTo(local))) continue;
             float delta = history.observe(target.getId(), target.getUUID(), target.getHealth());
+            // Keep sampling local HP so switching back to third person cannot replay hidden events.
+            if (self && firstPerson) continue;
             if (delta == 0 || (delta > 0 && !settings.showHealing())) continue;
             if (active.size() >= LIMIT) active.removeFirst();
             active.addLast(new Flight(target, self, delta, settings.criticalHp(), serial++, rng));

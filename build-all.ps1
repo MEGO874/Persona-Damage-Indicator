@@ -2,11 +2,11 @@ $ErrorActionPreference = 'Stop'
 Push-Location $PSScriptRoot
 try {
     Add-Type -AssemblyName System.IO.Compression.FileSystem
-    $output = New-Item -ItemType Directory -Path 'dist/mods-by-version' -Force
+    $output = New-Item -ItemType Directory -Path 'dist/1.0.1/mods-by-version' -Force
     foreach ($mc in '1.21.11','26.1','26.2','26.3','26.4') {
         & .\gradlew.bat "-Pmc=$mc" build @args
         if ($LASTEXITCODE) { throw "Build failed for $mc" }
-        $file = Get-Item -LiteralPath "build/$mc/libs/persona-damage-indicator-1.0.0+mc$mc.jar"
+        $file = Get-Item -LiteralPath "build/$mc/libs/persona-damage-indicator-1.0.1+mc$mc.jar"
         $jar = [IO.Compression.ZipFile]::OpenRead($file.FullName)
         try {
             $reader = [IO.StreamReader]::new($jar.GetEntry('fabric.mod.json').Open())

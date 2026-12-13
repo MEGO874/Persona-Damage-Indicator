@@ -11,3 +11,8 @@ Test in separate project run directories only. No access to user saves or launch
 - HealthHistory is scoped by world, player, id and UUID. The bounded deque stores entity identifiers and last positions, never targets. ClipContext.Block.VISUAL ignores leaves through SightLine.getBlockShape.
 - All five build tasks ran verifyIndicators. Screenshots from the isolated development clients belong to dist/screenshots. The open scene shows 3, CRITICAL! 14 and HEAL +4. Solid stone blocks the numbers. Leaves allow them. The extended scene includes two hits 12 ticks apart, a target at about 21 blocks and self damage.
 - No external multiplayer servers were used for testing. Timing and values are limited by the server's HP synchronization.
+
+## 1.0.1
+
+First-person self indicators are suppressed at sampling and drawing, including camera switches. HP baselines still update. showSelf controls third-person self indicators.
+The localhost dedicated vanilla 1.21.11 trial used two connections. See MULTIPLAYER.md. The fixture runs only when explicitly selected and is excluded from release artifacts.

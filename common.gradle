@@ -1,11 +1,13 @@
 def apis = ['1.21.11':'0.141.7', '26.1':'0.145.1', '26.2':'0.161.1', '26.3':'0.169.0', '26.4':'0.169.3']
 if (!apis.containsKey(mc)) throw new GradleException("Choose -Pmc from ${apis.keySet()}")
 def smoke = project.hasProperty('smoke')
+def multiplayer = project.hasProperty('multiplayerTest')
 def legacy = mc == '1.21.11'
+if (multiplayer && (!legacy || smoke)) throw new GradleException('Use -Pmc=1.21.11 -PmultiplayerTest alone')
 def javaVersion = legacy ? 21 : 25
 if (smoke && !legacy && mc != '26.4') throw new GradleException('Use 1.21.11 or 26.4 for the smoke client')
 group = 'dev.persona'
-version = "1.0.0+mc${mc}"
+version = "1.0.1+mc${mc}"
 layout.buildDirectory = file("build/${mc}")
 
 loom {
@@ -20,6 +22,12 @@ loom {
         client {
             runDir smoke ? "run-smoke-${mc}" : "run-${mc}"
             if (smoke) programArgs '--width', '1280', '--height', '720'
+            if (multiplayer) {
+                runDir "run-multiplayer-${mc}"
+                programArgs '--width', '1280', '--height', '720', '--username', 'InkObserver',
+                        '--quickPlayMultiplayer', '127.0.0.1:25579'
+                vmArgs '-Xmx1500M', '-XX:ActiveProcessorCount=4'
+            }
         }
     }
 }
@@ -37,11 +45,12 @@ java {
 }
 tasks.withType(JavaCompile).configureEach { options.encoding = 'UTF-8' }
 processResources {
-    def vars = [version:version, mc:mc, javaVersion:javaVersion, api:apis[mc], smoke:smoke]
+    def vars = [version:version, mc:mc, javaVersion:javaVersion, api:apis[mc], smoke:smoke, multiplayer:multiplayer]
     inputs.properties(vars)
     filesMatching('fabric.mod.json') {
         expand(vars)
         if (smoke) filter { it.replace('PersonaClient"]', 'PersonaClient", "dev.persona.test.Scenario"]') }
+        if (multiplayer) filter { it.replace('PersonaClient"]', 'PersonaClient", "dev.persona.test.MultiplayerProbe"]') }
     }
 }
 def platform = tasks.register('platformSources', Sync) {
@@ -71,7 +80,10 @@ if (smoke) {
         expand(vars)
     }
     sourceSets.client.java.srcDir(scenario)
-    tasks.named('jar') { doFirst { throw new GradleException('Omit -Psmoke for release jars') } }
+}
+if (multiplayer) sourceSets.client.java.srcDir('src/multiplayer/java')
+if (smoke || multiplayer) {
+    tasks.named('jar') { doFirst { throw new GradleException('Omit scenario flags for release jars') } }
 }
 
 sourceSets { art }

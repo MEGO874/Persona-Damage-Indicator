@@ -1,0 +1,15 @@
+{
+  "schemaVersion": 1,
+  "id": "persona_damage_indicator",
+  "name": "Persona Damage Indicator",
+  "description": "Animated cut-paper damage and healing numbers anchored to living entities.",
+  "version": "${version}",
+  "environment": "client",
+  "entrypoints": { "client": ["dev.persona.client.PersonaClient"] },
+  "depends": {
+    "fabricloader": ">=0.20.1",
+    "fabric-api": ">=${api}",
+    "minecraft": "=${mc}",
+    "java": ">=${javaVersion}"
+  }
+}

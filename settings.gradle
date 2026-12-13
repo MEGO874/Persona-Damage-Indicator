@@ -1,0 +1,9 @@
+pluginManagement {
+    repositories {
+        maven { url = 'https://maven.fabricmc.net/' }
+        gradlePluginPortal()
+        mavenCentral()
+    }
+}
+rootProject.name = 'persona-damage-indicator'
+if (providers.gradleProperty('mc').get() == '1.21.11') rootProject.buildFileName = 'legacy.gradle'

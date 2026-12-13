@@ -1,0 +1,97 @@
+def apis = ['1.21.11':'0.141.7', '26.1':'0.145.1', '26.2':'0.161.1', '26.3':'0.169.0', '26.4':'0.169.3']
+if (!apis.containsKey(mc)) throw new GradleException("Choose -Pmc from ${apis.keySet()}")
+def smoke = project.hasProperty('smoke')
+def legacy = mc == '1.21.11'
+def javaVersion = legacy ? 21 : 25
+if (smoke && !legacy && mc != '26.4') throw new GradleException('Use 1.21.11 or 26.4 for the smoke client')
+group = 'dev.persona'
+version = "1.0.0+mc${mc}"
+layout.buildDirectory = file("build/${mc}")
+
+loom {
+    splitEnvironmentSourceSets()
+    mods {
+        persona_damage_indicator {
+            sourceSet sourceSets.main
+            sourceSet sourceSets.client
+        }
+    }
+    runs {
+        client {
+            runDir smoke ? "run-smoke-${mc}" : "run-${mc}"
+            if (smoke) programArgs '--width', '1280', '--height', '720'
+        }
+    }
+}
+repositories { mavenCentral() }
+dependencies {
+    minecraft "com.mojang:minecraft:${mc}"
+    if (legacy) mappings loom.officialMojangMappings()
+    def config = legacy ? 'modImplementation' : 'implementation'
+    add(config, 'net.fabricmc:fabric-loader:0.20.1')
+    add(config, "net.fabricmc.fabric-api:fabric-api:${apis[mc]}+${mc}")
+}
+java {
+    toolchain.languageVersion = JavaLanguageVersion.of(javaVersion)
+    withSourcesJar()
+}
+tasks.withType(JavaCompile).configureEach { options.encoding = 'UTF-8' }
+processResources {
+    def vars = [version:version, mc:mc, javaVersion:javaVersion, api:apis[mc], smoke:smoke]
+    inputs.properties(vars)
+    filesMatching('fabric.mod.json') {
+        expand(vars)
+        if (smoke) filter { it.replace('PersonaClient"]', 'PersonaClient", "dev.persona.test.Scenario"]') }
+    }
+}
+def platform = tasks.register('platformSources', Sync) {
+    from 'src/platform'
+    into layout.buildDirectory.dir('generated/platform')
+    def vars = [callback:mc == '26.4' ? 'graphics' : '(graphics, delta)',
+                partial:mc == '26.4' ? 'graphics.partialTicks()' : 'delta.getGameTimeDeltaPartialTick(false)',
+                gui:legacy ? 'GuiGraphics' : 'GuiGraphicsExtractor',
+                camera:legacy || mc == '26.1' ? 'getMainCamera' : 'mainCamera',
+                pipeline:mc == '26.4' ? 'net.minecraft.client.gui.GuiPipeline.TEXTURED' :
+                        'net.minecraft.client.renderer.RenderPipelines.GUI_TEXTURED']
+    inputs.properties(vars)
+    expand(vars)
+}
+sourceSets.client.java.srcDir(platform)
+if (smoke) {
+    def scenario = tasks.register('scenarioSources', Sync) {
+        from 'src/smoke/java'
+        into layout.buildDirectory.dir('generated/scenario')
+        def vars = [screen:legacy ? 'mc.screen' : 'mc.gui.screen()',
+                    overlay:legacy ? 'mc.getOverlay()' : 'mc.gui.overlay()',
+                    target:legacy ? 'mc.getMainRenderTarget()' : 'mc.gameRenderer.mainRenderTarget()',
+                    dimensions:legacy ? 'createFlatWorldDimensions' : 'createTestWorldDimensions',
+                    settings:legacy ? 'false, Difficulty.NORMAL, true, new GameRules(config.enabledFeatures()), config' :
+                        'new LevelSettings.DifficultySettings(Difficulty.NORMAL,false,false), true, config']
+        inputs.properties(vars)
+        expand(vars)
+    }
+    sourceSets.client.java.srcDir(scenario)
+    tasks.named('jar') { doFirst { throw new GradleException('Omit -Psmoke for release jars') } }
+}
+
+sourceSets { art }
+def inkDir = layout.buildDirectory.dir('generated/ink')
+def ink = tasks.register('drawInk', JavaExec) {
+    classpath = sourceSets.art.runtimeClasspath
+    mainClass = 'Ink'
+    args inkDir.get().asFile.absolutePath
+    outputs.dir(inkDir)
+}
+sourceSets.main.resources.srcDir(ink)
+
+sourceSets {
+    verification {
+        compileClasspath += sourceSets.client.output
+        runtimeClasspath += sourceSets.client.output
+    }
+}
+def checks = tasks.register('verifyIndicators', JavaExec) {
+    classpath = sourceSets.verification.runtimeClasspath
+    mainClass = 'Checks'
+}
+check.dependsOn checks

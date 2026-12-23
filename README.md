@@ -1,22 +1,22 @@
-<img src="src/main/resources/assets/persona_damage_indicator/icon.png" width="144" align="right" alt="Иконка Persona Damage Indicator">
+<img src="src/main/resources/assets/persona_damage_indicator/icon.png" width="144" align="right" alt="Persona Damage Indicator icon">
 
 # Persona Damage Indicator
 
-**Mego** · Fabric · Minecraft Java Edition · [Скачать релиз](https://github.com/MEGO874/Persona-Damage-Indicator/releases/latest)
+**Mego** · Fabric · Minecraft Java Edition · [Download the latest release](https://github.com/MEGO874/Persona-Damage-Indicator/releases/latest)
 
-Показывает урон и лечение над мобами и игроками в стиле Persona. Установка нужна только на клиенте.
+A client-side mod that displays Persona-style damage and healing numbers above mobs and players.
 
-Белые цифры показывают, сколько HP потеряла цель. Сильный удар выделяется жёлтой плашкой CRITICAL!, а лечение — бирюзовой HEAL. При серии ударов числа разлетаются в стороны, остаются видны сквозь листву и исчезают за стенами.
+White numbers show how much HP a target lost. Heavy hits get a yellow **CRITICAL!** burst, while healing gets a turquoise **HEAL** label. During a combo, the numbers spread out so you can read each hit. They stay visible through leaves and disappear behind walls.
 
-В первом лице собственный урон и лечение не заслоняют обзор. В третьем лице их можно включить или отключить. Размер цифр, дальность и порог сильного удара настраиваются в конфигурации.
+Your own damage and healing numbers stay hidden in first person. In third person, you can turn them on or off. The configuration file also lets you adjust number size, display range, and the damage threshold for heavy hits.
 
-![Обычный урон по корове, сильный удар по голему и лечение овцы](docs/combat.png)
+![Normal damage to a cow, a heavy hit on a golem, and healing on a sheep](docs/combat.png)
 
-**Стек** — Fabric Loader 0.20.1, Fabric API, Loom 1.19.7, Gradle 9.9.3. Мод использует клиентские тики, штатную проекцию камеры `GameRenderer.projectPointToScreen` и [Fabric HUD API](https://docs.fabricmc.net/develop/rendering/hud). Отрисовка проходит в слое перед прицелом. Проверка видимости выполняется в мире. Глобальное состояние глубины и шейдеры игры не меняются.
+**Built with** Fabric Loader 0.20.1, Fabric API, Loom 1.19.7, and Gradle 9.9.3. The mod uses client ticks, Minecraft's built-in `GameRenderer.projectPointToScreen` camera projection, and the [Fabric HUD API](https://docs.fabricmc.net/develop/rendering/hud). It draws indicators in the HUD layer just before the crosshair and checks visibility in world space. The game's global depth state and shaders remain unchanged.
 
-## Установка
+## Installation
 
-| Minecraft Java Edition | Java | Fabric API для этой сборки |
+| Minecraft Java Edition | Java | Fabric API used for this build |
 |---|---|---|
 | 1.21.11 | 21 | 0.141.7+1.21.11 |
 | 26.1 | 25 | 0.145.1+26.1 |
@@ -24,56 +24,62 @@
 | 26.3 | 25 | 0.169.0+26.3 |
 | 26.4 | 25 | 0.169.3+26.4 |
 
-Установите [Fabric Loader](https://fabricmc.net/use/installer/) для своей версии. В папку `mods` клиентского профиля положите [Fabric API](https://modrinth.com/mod/fabric-api/versions) и один файл `persona-damage-indicator-1.0.2+mc<версия>.jar`. Архивы с суффиксом `-sources` содержат исходники. Установка на сервер не нужна.
+Install [Fabric Loader](https://fabricmc.net/use/installer/) for your Minecraft version. Put [Fabric API](https://modrinth.com/mod/fabric-api/versions) and one matching `persona-damage-indicator-1.0.2+mc<version>.jar` in your client profile's `mods` folder. Files ending in `-sources` contain the source code. No server installation is required.
 
-## Настройки
+## Configuration
 
-После первого запуска откройте `config/persona_damage_indicator.json`. Изменения применяются после перезапуска клиента. Пропущенные ключи получают стандартные значения.
+After the first launch, open `config/persona_damage_indicator.json`. Restart the client to apply changes. Missing keys use their default values.
 
-| Ключ | По умолчанию | Назначение |
+| Key | Default | What it controls |
 |---|---|---|
-| showSelf | true | Свои потери и восстановление HP только от третьего лица. В первом лице собственные числа всегда скрыты |
-| showPlayers | true | Другие игроки |
-| showMobs | true | Остальные живые сущности |
-| showHealing | true | Все положительные изменения HP |
-| criticalHp | 8 | Порог крупного урона в HP, от 0.1 до 1000000 |
-| range | 40 | Радиус в блоках, от 4 до 96 |
-| scale | 1 | Общий множитель размера, от 0.5 до 2 |
+| showSelf | true | Your own damage and healing in third person. Always hidden in first person |
+| showPlayers | true | Indicators for other players |
+| showMobs | true | Indicators for all other living entities |
+| showHealing | true | All increases in HP |
+| criticalHp | 8 | Heavy-hit threshold in HP, from 0.1 to 1,000,000 |
+| range | 40 | Display radius in blocks, from 4 to 96 |
+| scale | 1 | Overall size multiplier, from 0.5 to 2 |
 
-В первом лице мод продолжает отслеживать своё здоровье, чтобы после переключения камеры не появились старые события. Переход к первому лицу также убирает собственные активные плашки. Числа других игроков и мобов от режима камеры не зависят.
+The mod keeps tracking your health in first person so old events do not appear when you switch views. Switching back to first person clears your active indicators. Camera mode has no effect on indicators for other players or mobs.
 
-## Проверка мультиплеера
+## Multiplayer testing
 
-Версия 1.0.1 проверена на выделенном ванильном сервере Minecraft 1.21.11 с двумя локальными клиентами. В каталоге исходников есть [результаты и порядок проверки](MULTIPLAYER.md).
+Version 1.0.1 was tested on a dedicated vanilla Minecraft 1.21.11 server with two local clients. See the [test procedure and results](MULTIPLAYER.md).
 
-## Как это работает
+## How it works
 
-1. `client/PersonaClient` связывает события Fabric с трекером и отрисовкой. Точка входа только клиентская, собственных сетевых пакетов нет.
-2. `tracker/CombatTracker` один раз за игровой тик сравнивает синхронизированное здоровье живых целей. `HealthHistory` сверяет ID и UUID, забывает пропавшие сущности и пропускает первый замер. Новый мир или локальный игрок сбрасывает очередь. На 101-м событии вытесняется старейшее.
-3. `animation/Flight` хранит последнюю точку на 79% высоты хитбокса, направление, случайный разброс X/Z и возраст. `Motion` задаёт рост до 130% за 3.5 тика, небольшой обратный отскок и стабилизацию. Финальные 20% от 26 тиков отведены на сжатие и исчезновение.
-4. `render/IndicatorRenderer` интерполирует положение, проверяет направление камеры и пускает луч к цели. Блоки с тегом листвы, жидкости, сущности и частицы луч не останавливают. Если перекрыта только точка полёта, цифры возвращаются к видимой части цели. Координаты мира переводятся в координаты экрана. Это даёт постоянно обращённые к камере плашки, читаемые вдали и с ограниченным размером вблизи. `Placement` пробует девять мест рядом с проекцией. В очень плотной группе перекрытие всё ещё возможно.
-5. `src/art/java/Ink.java` строит атлас из авторских контуров при сборке. Белый обозначает урон, жёлтый с CRITICAL! — сильный удар, мятный с HEAL — восстановление. `render/Card` выбирает одну из двух форм вспышки, наклоняет каждый символ на угол от −8° до +8° и задаёт ему независимый масштаб. Атлас используется повторно. Java2D работает только при сборке.
-6. `src/platform` содержит короткий шаблон адаптера. `common.gradle` подставляет имена методов камеры, GUI, конвейера текстур и сигнатуру HUD для конкретного релиза. Для 1.21.11 применяются официальные маппинги Mojang и remap, для 26.x используются имена из игры.
+1. `client/PersonaClient` connects Fabric events to the tracker and renderer. The entry point runs only on the client. The mod sends no custom network packets.
+2. `tracker/CombatTracker` compares the synchronized health values of living targets once per game tick. `HealthHistory` checks both entity IDs and UUIDs, removes entities that disappear, and skips the first reading. A new world or local player resets the queue. The 101st event pushes out the oldest one.
+3. `animation/Flight` stores the last known position at 79% of the target's hitbox height, the direction of travel, random X/Z offsets, and the indicator's age. `Motion` scales the indicator up to 130% over 3.5 ticks, then lets it bounce back slightly and settle. It shrinks and fades during the final 20% of its 26-tick lifetime.
+4. `render/IndicatorRenderer` interpolates the position, checks the camera direction, and casts a ray toward the target. Leaf-tagged blocks, fluids, entities, and particles let the ray pass through. If only the floating indicator's position is obstructed, the numbers move back to a visible part of the target. Projecting world coordinates onto the screen keeps the indicators facing the camera and readable at a distance while limiting their size up close. `Placement` tries nine positions near the projected point. Indicators can still overlap in dense crowds.
+5. `src/art/java/Ink.java` builds a texture atlas from original outlines at build time. White represents damage, yellow **CRITICAL!** bursts mark heavy hits, and mint **HEAL** labels mark recovery. `render/Card` picks one of two burst shapes, rotates each character by −8° to +8°, and scales each character independently. The renderer reuses the atlas. Java2D runs only at build time.
+6. `src/platform` contains a small adapter template. `common.gradle` fills in the camera, GUI, and texture pipeline method names and the HUD signature for each release. Minecraft 1.21.11 uses official Mojang mappings and remapping. The 26.x builds use the names shipped with the game.
 
-### Что знает клиент
+### What the client can tell
 
-Отображается фактическая разница HP с округлением до десятых, 2 HP равны одному сердцу. Изменения внутри одного тика могут объединиться. Урон, целиком поглощённый дополнительными сердцами, не меняет HP. Эффекты CRITICAL! зависят от порога потери здоровья. Источник урона, зачарование и уязвимость по этому значению не определяются. Серверы, скрывающие или подменяющие здоровье, ограничивают точность. Невидимые для наблюдателя сущности исключены.
+The numbers show actual HP changes rounded to one decimal place. Two HP equal one heart. Multiple changes within a single tick can merge into one event. A hit that absorption hearts fully absorb leaves HP unchanged.
 
-## Сборка и проверки
+**CRITICAL!** appears when the amount of HP lost reaches the configured threshold. Health changes alone cannot identify the damage source, enchantment, or vulnerability. Servers that hide or replace health values limit accuracy. The mod skips entities that are invisible to the viewer.
 
-Для Gradle используйте JDK 25. Для цели 1.21.11 также установите JDK 21, Gradle найдёт его как toolchain. В PowerShell из корня проекта выполните
+## Building and testing
+
+Run Gradle with JDK 25. For Minecraft 1.21.11, also install JDK 21 so Gradle can discover it as a toolchain. Run the following commands in PowerShell from the repository root.
 
 ```powershell
 .\gradlew.bat "-Pmc=26.4" build
 .\build-all.ps1
 ```
 
-Первый вызов собирает один релиз, второй последовательно собирает все пять. В Linux или macOS используйте `sh gradlew -Pmc=26.4 build`. Артефакты лежат в `build/<версия>/libs/`. Скрипт `build-all.ps1` также проверяет метаданные и содержимое JAR и копирует установочные файлы в `dist/1.0.2/mods-by-version/`. Задача `verifyIndicators` входит в `check` и `build`. Для обычного запуска из среды разработки используйте `runClient` вместо `build`.
+The first command builds one release. The second builds all five in sequence. On Linux or macOS, use `sh gradlew -Pmc=26.4 build`. Build artifacts are in `build/<version>/libs/`. The `build-all.ps1` script also checks the JAR metadata and contents, then copies the installable files to `dist/1.0.2/mods-by-version/`. Both `check` and `build` include the `verifyIndicators` task. To launch a regular development client, use `runClient` instead of `build`.
 
-Для сценария 1.21.11 или 26.4 запустите `.\gradlew.bat "-Pmc=1.21.11" -Psmoke runClient`. При первом запуске пройдите экран специальных возможностей, если он появится. Сценарий создаёт новый плоский мир в `run-smoke-<версия>`, изменяет HP трёх мобов, проверяет открытый обзор, стену, листву, серию ударов, урон игроку и дальнюю цель, сохраняет четыре кадра в `run-smoke-<версия>/screenshots` и завершает клиент. Миры основного профиля не используются. Сборка установочного JAR с флагом тестового сценария запрещена.
+### Smoke tests
 
-### Иконка
+Run `.\gradlew.bat "-Pmc=1.21.11" -Psmoke runClient` for 1.21.11 or change the version to `26.4`. On first launch, complete the accessibility screen if it appears.
 
-Иконка — игровой скриншот 512×512 из Minecraft 1.21.11. Для повторной съёмки запустите `.\gradlew.bat "-Pmc=1.21.11" -PiconScene runClient`. Сценарий создаёт отдельный мир в `run-icon`. Для такого же крупного плана задайте `scale` равным 2 в конфигурации этого профиля и установите угол обзора 42°. Варианты сохраняются в `run-icon/screenshots`. Разброс цифр случайный.
+The test creates a new flat world in `run-smoke-<version>` and changes the HP of three mobs. It checks an unobstructed view, a wall, foliage, consecutive hits, damage to the player, and a distant target. It saves four frames in `run-smoke-<version>/screenshots` and closes the client. Your main profile's worlds remain untouched. The build prevents packaging an installable JAR with the smoke test flag enabled.
 
-Автор мода — Mego. Проект создан с помощью Codex. Графика индикаторов состоит из собственных геометрических элементов. Игровые JAR, чужие шрифты и ресурсы Persona в мод не включены.
+### Icon
+
+The icon is a 512×512 in-game screenshot from Minecraft 1.21.11. To capture it again, run `.\gradlew.bat "-Pmc=1.21.11" -PiconScene runClient`. This creates a separate world in `run-icon`. For the same close-up, set `scale` to 2 in that profile's configuration and the field of view to 42°. The images are saved in `run-icon/screenshots`. Number offsets are randomized.
+
+Mego created this mod with help from Codex. The indicator artwork uses original geometric shapes. The mod includes no game JARs, third-party fonts, or Persona assets.
